@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://iy17fayj2a8c"]
+
+[ext_resource type="Script" uid="uid://cx08vaq1tfs1d" path="res://main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://player.tscn" id="2_player"]
+
+[sub_resource type="RectangleShape2D" id="Shape_ground"]
+size = Vector2(1100, 40)
+
+[sub_resource type="RectangleShape2D" id="Shape_plat_a"]
+size = Vector2(120, 16)
+
+[sub_resource type="RectangleShape2D" id="Shape_plat_b"]
+size = Vector2(120, 16)
+
+[sub_resource type="RectangleShape2D" id="Shape_plat_c"]
+size = Vector2(140, 16)
+
+[node name="Main" type="Node2D" unique_id=2120161315]
+script = ExtResource("1_main")
+
+[node name="Player" parent="." unique_id=1383832008 instance=ExtResource("2_player")]
+position = Vector2(80, 260)
+
+[node name="Platforms" type="Node2D" parent="." unique_id=1115060452]
+
+[node name="Ground" type="StaticBody2D" parent="Platforms" unique_id=1581984266]
+position = Vector2(500, 320)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/Ground" unique_id=1926988856]
+shape = SubResource("Shape_ground")
+
+[node name="Visual" type="Polygon2D" parent="Platforms/Ground" unique_id=788085426]
+color = Color(0.24, 0.45, 0.3, 1)
+polygon = PackedVector2Array(-550, -20, 550, -20, 550, 20, -550, 20)
+
+[node name="PlatformA" type="StaticBody2D" parent="Platforms" unique_id=791502686]
+position = Vector2(200, 240)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/PlatformA" unique_id=1581177787]
+shape = SubResource("Shape_plat_a")
+
+[node name="Visual" type="Polygon2D" parent="Platforms/PlatformA" unique_id=1907644363]
+color = Color(0.45, 0.4, 0.55, 1)
+polygon = PackedVector2Array(-60, -8, 60, -8, 60, 8, -60, 8)
+
+[node name="PlatformB" type="StaticBody2D" parent="Platforms" unique_id=805698797]
+position = Vector2(420, 200)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/PlatformB" unique_id=618357770]
+shape = SubResource("Shape_plat_b")
+
+[node name="Visual" type="Polygon2D" parent="Platforms/PlatformB" unique_id=1099064999]
+color = Color(0.45, 0.4, 0.55, 1)
+polygon = PackedVector2Array(-60, -8, 60, -8, 60, 8, -60, 8)
+
+[node name="PlatformC" type="StaticBody2D" parent="Platforms" unique_id=547581333]
+position = Vector2(650, 250)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/PlatformC" unique_id=454879987]
+shape = SubResource("Shape_plat_c")
+
+[node name="Visual" type="Polygon2D" parent="Platforms/PlatformC" unique_id=25666003]
+color = Color(0.45, 0.4, 0.55, 1)
+polygon = PackedVector2Array(-70, -8, 70, -8, 70, 8, -70, 8)
+
+[node name="Coins" type="Node2D" parent="." unique_id=1192875071]
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=2078477271]
+
+[node name="ScoreLabel" type="Label" parent="UI" unique_id=1467230812]
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 400.0
+offset_bottom = 40.0
+text = "Coins: 0 / 0"

@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://enemy_bullet.gd" id="1_ebullet"]
+
+[sub_resource type="CircleShape2D" id="Shape_ebullet"]
+radius = 10.0
+
+[node name="EnemyBullet" type="Area2D"]
+script = ExtResource("1_ebullet")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("Shape_ebullet")
+
+[node name="Visual" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-10, 0, 0, -10, 10, 0, 0, 10)
+color = Color(0.85, 0.3, 0.95, 1)

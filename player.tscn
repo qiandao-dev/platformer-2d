@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://player.gd" id="1_player"]
+[ext_resource type="AudioStream" path="res://audio/jump.wav" id="2_jump"]
+
+[sub_resource type="RectangleShape2D" id="Shape_player"]
+size = Vector2(24, 32)
+
+[node name="Player" type="CharacterBody2D"]
+script = ExtResource("1_player")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("Shape_player")
+
+[node name="Body" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-12, -16, 12, -16, 12, 16, -12, 16)
+color = Color(1, 0.52, 0.72, 1)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="JumpSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_jump")
+volume_db = -6.0

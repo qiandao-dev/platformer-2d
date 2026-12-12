@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://armored_enemy.gd" id="1_armored"]
+
+[sub_resource type="RectangleShape2D" id="Shape_armored"]
+size = Vector2(28, 28)
+
+[node name="ArmoredEnemy" type="Area2D"]
+script = ExtResource("1_armored")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("Shape_armored")
+
+[node name="Visual" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-14, -14, 14, -14, 14, 14, -14, 14)
+color = Color(0.18, 0.55, 0.28, 1)

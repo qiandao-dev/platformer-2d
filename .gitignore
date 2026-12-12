@@ -1,0 +1,6 @@
+# Godot 导入缓存
+.godot/
+
+# 桌面导出产物（保留 docs/ 下的 Web 产物用于 GitHub Pages）
+export/
+*.exe
